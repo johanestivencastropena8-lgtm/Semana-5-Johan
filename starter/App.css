@@ -1,0 +1,333 @@
+/* ==========================================================================
+   ZenFlow Studio 5.0 - Core Stylesheet
+   Responsable del renderizado condicional de temas, tipografía y densidad
+   ========================================================================== */
+
+/* 1. Definición de Variables CSS Base (Soportan los Temas)
+   ========================================================================== */
+:root {
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* TEMA CLARO (Default) */
+:root[data-theme='light'] {
+  --bg-app: #f1f5f9;
+  --bg-card: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --accent: #166534; /* Verde Zen Profundo */
+  --accent-light: rgba(22, 101, 52, 0.08);
+  --border-color: #e2e8f0;
+}
+
+/* TEMA OSCURO (Activación condicional por Context) */
+:root[data-theme='dark'] {
+  --bg-app: #0f172a;
+  --bg-card: #1e293b;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --accent: #4ade80; /* Verde Neón Suave */
+  --accent-light: rgba(74, 222, 128, 0.15);
+  --border-color: #334155;
+}
+
+/* 2. Definición de Variables Dinámicas (Tipografía y Densidad)
+   ========================================================================== */
+
+/* Tipografía Dinámica */
+:root[data-size='small'] { font-size: 14px; }
+:root[data-size='medium'] { font-size: 16px; }
+:root[data-size='large'] { font-size: 19px; }
+
+/* Densidad Dinámica (Controla Paddings y Gaps) */
+:root[data-density='compact'] {
+  --card-padding: 1rem;
+  --app-gap: 1rem;
+  --input-padding: 0.5rem;
+  --btn-padding: 0.5rem 1rem;
+}
+
+:root[data-density='normal'] {
+  --card-padding: 1.5rem;
+  --app-gap: 1.5rem;
+  --input-padding: 0.75rem;
+  --btn-padding: 0.75rem 1.5rem;
+}
+
+:root[data-density='spacious'] {
+  --card-padding: 3rem;
+  --app-gap: 3rem;
+  --input-padding: 1rem;
+  --btn-padding: 1rem 2rem;
+}
+
+/* 3. Base & Layout
+   ========================================================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+/* Layout Compuesto de 2 columnas (Sidebar + Main) */
+.main-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: var(--app-gap);
+  padding: 2rem 0;
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Header & Footer */
+header {
+  background: var(--bg-card);
+  padding: 1.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+header h1 {
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.5px;
+}
+
+footer {
+  margin-top: auto;
+  background: var(--bg-card);
+  padding: 2rem 0;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* 4. Compound Component: Card
+   ========================================================================== */
+.compound-card {
+  background: var(--bg-card);
+  padding: var(--card-padding);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  transition: padding 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.card-header {
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.card-title {
+  font-weight: 700;
+  color: var(--text-main);
+  font-size: 1.25rem;
+}
+
+.card-body {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.card-footer {
+  border-top: 1px solid var(--border-color);
+  padding-top: 1rem;
+  margin-top: auto;
+}
+
+/* 5. Content Grid (Main Content area)
+   ========================================================================== */
+.content-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--app-gap);
+}
+
+/* 6. SettingsPanel Styles
+   ========================================================================== */
+.settings-controls section {
+  margin-bottom: 1.5rem;
+}
+
+.settings-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: var(--text-main);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.settings-btn {
+  flex: 1 1 0;
+  padding: var(--btn-padding);
+  background: var(--bg-app);
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-weight: 500;
+  font-size: 0.85rem;
+  transition: all 0.2s;
+}
+
+.settings-btn.active {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.settings-select {
+  width: 100%;
+  padding: var(--input-padding);
+  border-radius: 8px;
+  background: var(--bg-app);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  font-family: var(--font-family);
+}
+
+.toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.toggle-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.toggle-item input[type="checkbox"] {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.btn-reset {
+  width: 100%;
+  padding: 0.75rem;
+  background: transparent;
+  border: 2px dashed #ef4444;
+  color: #ef4444;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: background 0.2s;
+}
+
+.btn-reset:hover {
+  background: #fef2f2;
+}
+
+/* 7. Form Styles
+   ========================================================================== */
+.compound-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.compound-form label {
+  font-weight: 600;
+  color: var(--text-main);
+  font-size: 0.9rem;
+}
+
+.compound-form input {
+  padding: var(--input-padding);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: var(--font-family);
+  transition: border-color 0.2s;
+}
+
+.compound-form input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-light);
+}
+
+.btn-primary, .form-actions button {
+  background: var(--accent);
+  color: #ffffff;
+  border: none;
+  padding: var(--btn-padding);
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: opacity 0.2s;
+}
+
+.btn-primary:hover, .form-actions button:hover {
+  opacity: 0.9;
+}
+
+/* 8. Specific Helpers for Domain (Yoga)
+   ========================================================================== */
+.session-info {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
